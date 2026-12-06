@@ -1,6 +1,6 @@
 # Firmware Flashing Guide
 
-Flash your Spotlightmeter firmware directly from [the Lumyter web flasher](https://lumyterfirm.netlify.app/).
+Flash your Compact Hotshoe Lightmeter firmware directly from [the Lumyter web flasher](https://lumyterfirm.netlify.app/).
 
 Firmware installation is provided through the website. This folder contains the flashing guide and screenshots; firmware source code and offline binaries are not distributed here.
 
@@ -12,6 +12,8 @@ Firmware installation is provided through the website. This folder contains the 
 ## 1. Select the firmware version
 
 Open [https://lumyterfirm.netlify.app/](https://lumyterfirm.netlify.app/) and go to **Flash ESP32**. In the **Flash Tool** panel, select the firmware version that matches your device from the dropdown menu.
+
+The screenshots below show an earlier product label. Choose the firmware for your lightmeter's ESP32-C3 hardware.
 
 ![Step 1: Select the firmware version](./images/01-select-firmware.png)
 

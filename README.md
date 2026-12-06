@@ -1,18 +1,18 @@
-# Spotlightmeter (lghtmtr)
+# Compact Hotshoe Lightmeter
 
-Spotlightmeter is a spot meter designed for film cameras. It uses a VEML7700 sensor, displays readings on a 0.96-inch OLED, and mounts directly on a camera hot shoe.
+Compact Hotshoe Lightmeter is a compact reflected-light meter designed for film cameras. It uses a VEML7700 sensor, displays readings on a 0.96-inch OLED, and mounts directly on a camera hot shoe.
 
 This repository contains the hardware files, assembly documentation, and instructions for installing firmware through the [Lumyter web flasher](https://lumyterfirm.netlify.app/). Firmware installation is provided through the website; firmware source code and offline binaries are not distributed in this repository.
 
-![Spotlightmeter mounted on a camera](./z7702231088366_2e43bcccb29781f7fe609af6a80b631d.jpg)
+![Compact Hotshoe Lightmeter mounted on a camera](./z7702231088366_2e43bcccb29781f7fe609af6a80b631d.jpg)
 
-![Spotlightmeter held in hand](./z7702231093483_2ba8797bc4476bf68e22b9881fd131a8.jpg)
+![Compact Hotshoe Lightmeter held in hand](./z7702231093483_2ba8797bc4476bf68e22b9881fd131a8.jpg)
 
 ## Key specifications
 
 | Specification              | Value                                   |
 | -------------------------- | --------------------------------------- |
-| Metering type              | Reflected spot metering                 |
+| Metering type              | Reflected-light metering                |
 | Sensor                     | VEML7700                                |
 | Display                    | 0.96-inch OLED                          |
 | ISO range                  | 12–3200                                |
@@ -34,7 +34,7 @@ Check component dimensions and PCB footprints before ordering. The assembly guid
 | ----------------------- | ----------------------------------------------------------------------- | ------------------------------------------------ |
 | ESP32-C3 Super Mini     | Microcontroller board                                                   | [ESP32-C3](https://s.shopee.vn/8AYE4zX2Xo)        |
 | VEML7700 sensor         | Light sensor                                                            | [VEML7700](https://s.shopee.vn/1153XuJGRo)        |
-| Sensor lens             | Creates a spot-metering field of view; choose one that fits the design  | [lens Xs Max X2](https://s.shopee.vn/3VmOWakIHT)  |
+| Sensor lens             | Choose a lens that fits the sensor and case design                      | [lens Xs Max X2](https://s.shopee.vn/3VmOWakIHT)  |
 | 0.96-inch OLED          | Check the interface and dimensions before purchasing                    | [Oled 0.96 I2C](https://s.shopee.vn/AAJISxIDwW)   |
 | Resistors size 1208 SMD | 103 (R4, R5, R6), 100 (R11, R12), 472 (R1, R2)                          |                                                  |
 | Potentiometer           | Refer to the circuit diagram                                            | [W16X2 - 103](https://s.shopee.vn/7VIXI8UgeS)     |
@@ -49,7 +49,7 @@ Check component dimensions and PCB footprints before ordering. The assembly guid
 | File | Contents and use |
 | ---- | ---------------- |
 | [Assembly and wiring guide](./Hardware/wiring.pdf) | Illustrated soldering and wiring instructions in Vietnamese, including the charging module, battery-voltage divider, OLED, sensor, and button connections. |
-| [PCB manufacturing files](./Hardware/PCB/Spotlghtmtrv3.rar) | Gerber layers and drill files for PCB fabrication. Extract the archive to review the layers and prepare the files required by your PCB manufacturer. |
+| [PCB manufacturing files](./Hardware/PCB/compact-hotshoe-lightmeter-pcb-v3.rar) | Gerber layers and drill files for PCB fabrication. Extract the archive to review the layers and prepare the files required by your PCB manufacturer. |
 | [Case print project (.3mf)](./Hardware/CAD/case_V1_noncutleft___1_fn.3mf) | Bambu Studio project containing the case parts. The saved profile uses PETG, a 0.4 mm nozzle, and 0.12 mm layers; adapt it to your printer and material. |
 | [Case CAD model (.STEP)](./Hardware/CAD/case_V1_fn.STEP) | Case geometry for inspection or modification in a compatible CAD program. |
 
@@ -109,13 +109,13 @@ Follow the **[firmware flashing guide with screenshots](./Firmware/README.md)** 
 
 ## Checking metering accuracy
 
-Compare the assembled meter with a reliable reflected-light meter, or a camera with a known-good spot meter. This checks agreement with the reference; it does not establish a certified accuracy specification. A phone app or an incident-light reading alone is not an equivalent reference for this test.
+Compare the assembled meter with a reliable reflected-light meter, or a camera with a known-good exposure meter. Use a uniform target that fills both meters' metering areas. This checks agreement with the reference; it does not establish a certified accuracy specification. A phone app or an incident-light reading alone is not an equivalent reference for this test.
 
 ### Test setup
 
 1. Use a large, matte, uniformly lit gray card or neutral surface. Keep it free of shadows and reflections, and make sure it completely fills both meters' metering areas.
 2. Position both meters close together and aim at the same part of the target from the same angle. Keep your body from shading the target.
-3. Set the same ISO and aperture on both meters, select **Mode A** on Spotlightmeter, and set exposure compensation to **0** on both devices.
+3. Set the same ISO and aperture on both meters, select **Mode A** on Compact Hotshoe Lightmeter, and set exposure compensation to **0** on both devices.
 4. Use steady lighting. Let each reading settle, then record at least five paired shutter-speed readings without changing the setup.
 5. Repeat in dim, medium, and bright light. Record the firmware version, ISO, aperture, lighting, reference meter, and battery state with the results.
 
@@ -124,14 +124,14 @@ Compare the assembled meter with a reliable reflected-light meter, or a camera w
 At the same ISO and aperture, calculate the exposure difference in stops:
 
 ```text
-Difference (EV) = log2(reference exposure time / Spotlightmeter exposure time)
+Difference (EV) = log2(reference exposure time / Compact Hotshoe Lightmeter exposure time)
 ```
 
-Use exposure times in seconds: for example, 1/125 means 0.008 seconds. A positive result means Spotlightmeter recommends a shorter exposure than the reference; a negative result means it recommends a longer exposure.
+Use exposure times in seconds: for example, 1/125 means 0.008 seconds. A positive result means Compact Hotshoe Lightmeter recommends a shorter exposure than the reference; a negative result means it recommends a longer exposure.
 
 The following are calculation examples, not measured results from this project:
 
-| Reference shutter speed | Spotlightmeter shutter speed | Difference |
+| Reference shutter speed | Compact Hotshoe Lightmeter shutter speed | Difference |
 | ----------------------- | ---------------------------- | ---------- |
 | 1/125 s | 1/125 s | 0 EV |
 | 1/125 s | 1/160 s | Approximately +0.36 EV |
@@ -150,7 +150,7 @@ Check repeatability again after closing the case, since the lens position and me
 ## Repository structure
 
 ```text
-SPOTLIGHTMETER/
+compact-hotshoe-lightmeter/
 ├── Firmware/
 │   ├── README.md                 # Web flashing guide
 │   └── images/                   # Flashing screenshots
@@ -159,7 +159,7 @@ SPOTLIGHTMETER/
 │   │   ├── case_V1_fn.STEP
 │   │   └── case_V1_noncutleft___1_fn.3mf
 │   ├── PCB/
-│   │   └── Spotlghtmtrv3.rar
+│   │   └── compact-hotshoe-lightmeter-pcb-v3.rar
 │   └── wiring.pdf                # Illustrated assembly and wiring guide
 ├── LICENSES/                     # Full license texts
 ├── LICENSE                       # License scope and attribution
