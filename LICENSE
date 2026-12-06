@@ -1,0 +1,47 @@
+Spotlightmeter licensing notice
+==============================
+
+Copyright (c) 2026 the respective Spotlightmeter contributors.
+
+This repository uses different licenses for hardware design files and
+documentation. The scope below applies to original material whose rights are
+held by the project's contributors, unless a file carries a separate notice.
+
+Hardware design files
+---------------------
+Original CAD and PCB design files in Hardware/CAD/ and Hardware/PCB/,
+including the project-owned design files inside archives, are licensed under
+the CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0).
+
+The full, unmodified license text is in LICENSES/CERN-OHL-P-2.0.txt.
+License reference: https://spdx.org/licenses/CERN-OHL-P-2.0.html
+
+Documentation and images
+------------------------
+Original Markdown documentation, Hardware/wiring.pdf, and project-created
+photographs, diagrams, and screenshots are licensed under the Creative Commons
+Attribution 4.0 International license (CC-BY-4.0).
+
+The full license text is in LICENSES/CC-BY-4.0.txt.
+License reference: https://creativecommons.org/licenses/by/4.0/
+
+For attribution, identify the Spotlightmeter project and any creator named in
+the material, link to the repository from which the material was obtained,
+include the applicable license notice or link, and identify modifications as
+required by that license.
+
+Firmware and third-party material
+---------------------------------
+Firmware source code and binaries are not distributed in this repository.
+Firmware and software served by https://lumyterfirm.netlify.app/ are outside
+the scope of the licenses granted by this repository. The documentation
+license does not grant rights to that firmware or software.
+
+Third-party material, including product images, logos, trademarks, and any
+third-party interface elements appearing in screenshots or assembly diagrams,
+is excluded from the project's license grants and remains subject to its
+respective rights and license terms. Existing third-party notices must be
+preserved.
+
+The materials are provided as-is, subject to the warranty disclaimers and
+liability terms in the applicable license texts.
